@@ -919,11 +919,11 @@
 
         /* Hide language sections */
         .lang-zh, .lang-en { display: none; }
-        body.lang-zh .lang-zh { display: block; }
-        body.lang-en .lang-en { display: block; }
-        body.lang-zh .lang-zh-inline { display: inline; }
-        body.lang-en .lang-en-inline { display: inline; }
+        body[data-lang="zh"] .lang-zh { display: block; }
+        body[data-lang="en"] .lang-en { display: block; }
         .lang-zh-inline, .lang-en-inline { display: none; }
+        body[data-lang="zh"] .lang-zh-inline { display: inline; }
+        body[data-lang="en"] .lang-en-inline { display: inline; }
 
         /* Mobile */
         @media (max-width: 680px) {
@@ -939,7 +939,7 @@
         }
     </style>
 </head>
-<body class="lang-zh">
+<body data-lang="zh">
 
 <div class="bg-grid"></div>
 
@@ -1686,7 +1686,8 @@
 
 <script>
 function setLang(lang) {
-    document.body.className = 'lang-' + lang;
+    document.body.dataset.lang = lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
     document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.lang === lang);
     });
